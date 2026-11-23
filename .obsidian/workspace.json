@@ -13,12 +13,10 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "机器学习系列/Agent使用.md",
+                "file": "C++相关.md",
                 "mode": "source",
                 "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Agent使用"
+              }
             }
           }
         ]
@@ -41,9 +39,7 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-folder-closed",
-              "title": "Files"
+              }
             }
           },
           {
@@ -58,9 +54,7 @@
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical"
-              },
-              "icon": "lucide-search",
-              "title": "Search"
+              }
             }
           },
           {
@@ -68,9 +62,7 @@
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
-              "icon": "lucide-bookmark",
-              "title": "Bookmarks"
+              "state": {}
             }
           }
         ]
@@ -93,7 +85,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "笔记1.0版本/C++相关_1.0.md",
+                "file": "C++相关.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -101,9 +93,7 @@
                 "searchQuery": "",
                 "backlinkCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-coming-in",
-              "title": "Backlinks for C++相关_1.0"
+              }
             }
           },
           {
@@ -112,12 +102,10 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "笔记1.0版本/C++相关_1.0.md",
+                "file": "C++相关.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
-              },
-              "icon": "links-going-out",
-              "title": "Outgoing links from C++相关_1.0"
+              }
             }
           },
           {
@@ -128,9 +116,7 @@
               "state": {
                 "sortOrder": "frequency",
                 "useHierarchy": true
-              },
-              "icon": "lucide-tags",
-              "title": "Tags"
+              }
             }
           },
           {
@@ -139,10 +125,8 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "笔记1.0版本/C++相关_1.0.md"
-              },
-              "icon": "lucide-list",
-              "title": "Outline of C++相关_1.0"
+                "file": "C++相关.md"
+              }
             }
           }
         ]
@@ -154,16 +138,25 @@
   },
   "left-ribbon": {
     "hiddenItems": {
-      "switcher:Open quick switcher": false,
-      "graph:Open graph view": false,
-      "canvas:Create new canvas": false,
-      "daily-notes:Open today's daily note": false,
-      "templates:Insert template": false,
-      "command-palette:Open command palette": false
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false
     }
   },
-  "active": "014b6e711e0e65a7",
+  "active": "4eb0e9ae0ec9b6b1",
   "lastOpenFiles": [
+    "思维框架与描述.md",
+    "架构相关.md",
+    "系统工具配置/插件.md",
+    "技术资料/计算几何算法和实现.pdf",
+    "个人数据/图论.md",
+    "投资系列/个股研究/盛新锂能26.md",
+    "SQL.md",
+    "Python相关.md",
+    "机器学习系列/Agent使用.md",
     "投资系列/个股研究",
     "投资系列/Untitled Folder",
     "投资系列/实战典型教训.md",
@@ -179,27 +172,18 @@
     "CMake相关.md",
     "项目设计经验.md",
     "编译相关.md",
-    "思维框架与描述.md",
     "通用算法笔记.md",
-    "个人数据/图论.md",
     "数学积累.md",
     "工具生产力指南.md",
     "编译相关.md.BASE.md",
     "编译相关.md.REMOTE.md",
     "编译相关.md.LOCAL.md",
     "生活经验/英文表达.md.BASE.md",
-    "生活经验/英文表达.md.REMOTE.md",
-    "生活经验/英文表达.md.LOCAL.md",
-    "技术资料/计算几何算法和实现.pdf",
-    "SQL.md",
-    "2026-05-17.md",
     "~WRL0429.tmp",
     "~WRD0421.tmp",
     "~WRL0859.tmp",
     "~WRD0851.tmp",
     "~WRL1289.tmp",
-    "~WRD1285.tmp",
-    "笔记1.0版本/C++相关_1.0.md",
     "Untitled.canvas"
   ]
 }
