@@ -1,7 +1,3 @@
-# 基本流程
-
-![image-20230411193927025](C:\Users\CARRYCHOU\AppData\Roaming\Typora\typora-user-images\image-20230411193927025.png)
-
 # 基本命令
 
 - 设置提交的用户信息，主要包括用户名和邮箱
@@ -505,5 +501,20 @@
   ~~~
 
 
-- 【gitignore】git ignore里面的如果不加前缀目录，比如`lib/`，就是全局匹配。如果是精准匹配需要用`/lib/`
+- 【gitignore】~~git ignore里面的如果不加前缀目 录，比如`lib/`，就是全局匹配。如果是精准匹配需要用/lib/~~，**在gitignore文件中，只要路径中出现了/，git就把它当成相对于`.gitignore`所在目录的固定路径，想要全局匹配，必须用显式声明。**
 
+- 【从远端新拉分支】如果希望从远端新拉分支，而不是从现有分支重建，注意在切换分支时指定起点。`git checkout -b <新分支名> <起点>`，不指定起点默认用当前 HEAD，指定了就从那个起点创建。--track 额外建立关联关系。
+
+  `git checkout -b feature/1622/abrupt_opt_1622 --track origin/feature/1622/abrupt_opt_1622`
+
+  切的分支如果远端有，就直接用git checkout xxx, -b是构建新分支。
+
+- 【查看当前分支及其关联关系】对，git branch -vv 列出本地所有分支，每个分支显示当前分支和提交状态。
+
+- git在合并时，要看在MERGE分支上，某个文件的变更时，可以使用HEAD..MERGE_HEAD的双点语法，双点语法用来指定提交范围，在这里指定差级（MERGE_HEAD中有，但是HEAD中没有的）。git中看某一个文件的log/变更，都可以直接-- path/the/file。
+
+## 查变更
+
+1. 查具体提交用git show，查历史用git log。
+2. 查某个文件的历史，可以用 git log -- xxxx
+3. 查某个文件中某行的历史，使用git log -L num1,num2:xxx

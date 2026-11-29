@@ -2357,7 +2357,7 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
   - 而 atan(a/b) 仅仅根据正切值为a/b求出对应的角度 （可以看作仅仅是2象限反正切）：
           当 a/b > 0 时，atan(a/b)取值范围是 0 ~ pi/2；
           当 a/b < 0 时，atan(a/b)取值范围是 -pi/2～０
-     
+  
      - C++中的cmath库中提供了三角函数用法，sin、cos、tan、asin、acos、atan等三角函数的输入是弧度，而不是角度。
      
        如果想对角度进行这些三角函数运算，需要乘以(PI/180)把角度转为弧度。
@@ -2667,11 +2667,20 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
 
 - 智能指针：std::weak_ptr的意义是 我不拥有对象，但我想观察对象是否还存在，只要wak_ptr没死，他就必须能“观察”对象哪怕对象死掉（以及被释放了）。这个观察的行为是由control block对象负责。 要更新shared_ptr指代的对象，可以使用reset，本质是用一个临时的share_ptr(或者传入一个new对象)进行swap，然后把原油对象析构掉。
 
-- 【" PRIu64"】" PRIu64" 是一个跨平台宏，表示无符号64位，print unsigned 64。
+- snprintf = string number printf，安全的格式化字符串写入函数，不会缓冲区溢出，返回值是本应写入的字符数。
 
-- 【C++ emplace_back】emplace_back本质是将传入的参数直接构造一个vector末尾构造一个元素类型的对象。==他有一个变参函数模版，因此如果传入两个迭代器，有可能是vector元素类型为列表，两个迭代器可以构造一个列表，进而直接放在末尾。==
+    - 写到 stdout 的是 printf，不是 sprintf，这一家族的前缀表示输出目标：
+            printf (fmt, ...);              // 输出到 stdout（屏幕）
+            fprintf(file, fmt, ...);        // 输出到文件流（f = file）
+            sprintf(buf, fmt, ...);         // 输出到字符串缓冲区（s = string）
+            snprintf(buf, n, fmt, ...);     // 输出到字符串，带长度限制（n = 最大字节数）
 
-- 智能指针：std::weak_ptr的意义是 我不拥有对象，但我想观察对象是否还存在，只要wak_ptr没死，他就必须能“观察”对象哪怕对象死掉（以及被释放了）。这个观察的行为是由control block对象负责。 要更新shared_ptr指代的对象，可以使用reset，本质是用一个临时的share_ptr(或者传入一个new对象)进行swap，然后把原油对象析构掉。
+
+    - s 不是 safe，是 string
+
+- 注意，类的成员中有一个&_ctx引用对象，主要是表达`不可为空，必须存在`、`外部拥有`、`其资源生命周期大于等于_ctx对象`
+- 类里面的东西，可以是类型、变量、函数、也可以是枚举常量。
+- std::remove和fopen都是文件操作函数，remove是删除系统中的某路径下的文件。
 
 ## C++输入输出
 
@@ -2900,17 +2909,38 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
 # STL算法库
 
 - `std::count_if` 是 C++ 标准模板库（STL）中的一个算法函数，用于统计符合特定条件的元素数量。
+
 - std::advance(it, 5)将迭代器前进指定的步长。
+
 - std*::*mismatch, 返回两个范围中第一个不同的位置 ;
+
 - std*::*equal, 测试两个范围内的元素是否相等 ;
+
 - std*::*is_permutation, 检查一个序列是不是另一个序列的排列.
+
 - std::all_of, std::none_of和std::any_of【返回true或者false，判断区间内元素与判断条件的满足状况。】
+
 - std::pow做指数运算，注意C++不支持**，同时^在C++中表示异或，
+
 - 合并unordered_set，unorder_set有一个insert重载为insert(_Iter _First, _Iter _Last)，传入一个迭代器范围，基于此可以合并unorder_set.
+
 - std::accumulate定义在#include\<numeric\>中，作用有两个，一个是累加求和，另一个是自定义类型数据的处理。accumulate带有三个形参：头两个形参指定要累加的元素范围，**第三个形参则是累加的初值**,**可以使用第四个参数自定义累加行为**。
+
 - std::max(a, b)利用模板类型推导a,b中的较大值
+
 - std::max_element(container)，返回容器中最大元素的迭代器
--  std::reverse用于反转在[first,last)范围内的顺序（包括first指向的元素，不包括last指向的元素），reverse函数**没有返回值。**
+
+- std::reverse用于反转在[first,last)范围内的顺序（包括first指向的元素，不包括last指向的元素），reverse函数**没有返回值。**
+
+- 系统库是程序使用系统能力的入口，是比较**底层**的接口。然后C++标准规定接口、行为和部分复杂度要求，各团队据此编写实现：
+
+  | 实现名称  | 开发方      | 常见使用环境                 |
+  | --------- | ----------- | ---------------------------- |
+  | libc++    | LLVM项目    | Xcode, iOS, macOS, Android等 |
+  | libstdc++ | GNU/GCC项目 | Linux上的GCC工具链等         |
+  | MSVC STL  | Microsoft   | Visual Studio/MSVC工具链等   |
+
+  编译工具链包括：编译器、链接器和标准库，因此标准库是比系统库更上层的适配层，是不同系统基于同一个C++标准做的适配层。
 
 # Type_Traits
 
@@ -2920,256 +2950,6 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
 - 【const常引用，reference_wrapper，成员变量】const常引用和reference_wrapper都可以使用引用来作为类的成员变量。但是他们的灵活性不一样，const常引用由于其不可变的性质，只能在==构造时初始化列表或者默认构造==进行绑定，绑定是**立即完成，且不可变更的**。而std::reference_wrapper\<A\>是可以重新绑定的。另外const常引用不具备值语义，没有拷贝构造和赋值操作，因此不兼容基本容器（需要支持拷贝），而std::reference_wrapper是一个模板对象，具有值语义，可以兼容基本容器。基于reference_wrapper可以把对象当指针使用，享用同一份资源。与直接使用裸指针相比，他不负责管理生命周期，相对的，调用者需要保证逻辑内引用对象资源的完整，适合局部流程使用。裸指针自己管控着生命周期，在使用作用域上更加灵活。
 - 【引用包装】std::ref/cref是一个生成器，reference_wrapper是一个引用对象，但注意referece_wrapper同样没有默认构造函数，做成员变量时必须在构造函数或者默认初始化中对齐初始化，一般可可以用来标识构造时必须持有一个明确对象【==但是又不负责管理该对象生命周期==】。
 
-# MFC相关
-
-- AfxMessageBox是MFC框架提供的全局消息处理函数，有多个重载形式。会类似弹一个这种窗。![image-20250303165233090](.C++%E7%9B%B8%E5%85%B3/image-20250303165233090.png)
-
-- 就像基于PyQt写一个应用程序时，使用QApplication创建一个app应用实例，并通过QApplication中提供的exec_方法可以实现启动应用程序，并显示窗口。在使用基于MFC的C++语言写应用程序时，同样首先需要从CWinApp中派生一个类型。
-
-- 【主应用程序】MFC的启动运行流程为：首先启动程序，然后进行CRT（C run-time library C运行时库）初始化（堆区和全局变量等），然后全局变量分配地址，最后调用MFC应用程序的入口程序tWinMain()。在tWinMain中会缓存程序中定义的CWinApp继承类型全局变量的地址，然后调用虚函数InitInstance(); 之后会进入主线程消息循环。
-
-- CRT的作用：CRT在程序入口函数之前就已经初始化所有全局对象，这些对象会被放入数据段或BSS端中，链接器会记录这些全局对象的地址。CRT中进行初始化时，包括分配对战、初始化全局变量（基于确定的地址堆全局变量赋值。）
-
-- 编译器在生成目标文件时，当遇到CMyApp theApp(CMyApp为CWinApp的派生)时，会将这个全局变量放在.data或.bss段中，并为其分配一个符号名(一般是_theApp)。链接器会将多个.obj合并成一个.exe, 同时解决符号引用（比如函数调用、全局变量访问等），以及**确定每个全局变量的最终内存地址。【链接器并不关心类型，只负责符号的地址匹配，此时这个地址分配只是会被记录在exe文件的头部中（有点像走后门保送），但真正的内存分配还是在CRT初始化中】**
-
-- MFC运行机制本质上以来编译器、链接器和可执行文件exe三方的底层写作协议。这个过程是静态的、确定性的，在编译和链接阶段完成的，不是运行时动态查找的。编译时编译器就特殊标记CWinApp继承对象，链接器拿到这个对象的符号并确定地址，最后tWinMain里面找链接器那这个符号并缓存。
-
-- 【窗口】MFC的主窗口在CWinApp::InitInstance中创建，并通过m_pMainWnd成员变量保存，主窗口应该是CDialog的派生类型。在主窗口的构造函数中，可以塞很多个性化的窗口按钮，并提供丰富的槽函数实现功能。
-
-- 【表CListCtrl】CListCtrl::GetFirstSelectedItemPosition()为所有已选项中，第一个选中项的位置；而一般搭配GetNextSelectedItem，该方法提供用来拿到指定位置的索引。
-
-- 【菜单CMenu】在MFC窗口中添加右键相应，本质上可以在.rc资源中添加menu，在menu资源中填写资源ID号和相应函数。另外为了让用户选择的指令起作用，还要在对话框的cpp中添加菜单与响应函数的关联
-
-  ~~~cpp
-  ON_COMMAND(ID_32772, &CtestMenuDlg::OnSaveBaseImg)
-  ~~~
-
-  同时在管理类中声明和定义响应函数。
-
-- 【MFC添加图片】添加图片一般是指定路径后，使用Window API的LoadImage从指定路径加载一个图像资源，包括位图(bitmap)、图标(icon)和光标(cursor)。该LoadImage会返回一个句柄，MFC的CBitMap对象提供了Detach和Attach方法来管理对象与HBITMAP句柄的联系，具体的Attach建立，Detach取消。
-
-- 【MFC右键】要使用MFC的右键做自定义的事，可以在主窗口的Dialog的给定消息处理函数afx_msg void OnRButtonDown(Guint32 nFlags, CPoint point);，里面处理自己希望处理的事。
-
-- 【添加交互】MFC添加交互资源可以直接用VS的资源视图，点进去.rc文件会有资源编辑器，里面会同步修改.rc和.h资源文件。点开对应的Dialog后，在左边的工具箱可以拖入对应的控件，右键设置其名称等属性。
-
-  然后基于.rc中Button对应的宏添加按钮的槽函数。
-
-  ![image-20251010135055060](C:\Users\zhoukailei\Desktop\StudyNotes\.C++相关\image-20251010135055060.png)
-
-- 【添加dialog后的交互】dialog是一个封装好的对话框样式，到代码中还需要创建以及设置交互行为。因此可以在其他的大dialog或者主初始化中执行创建new出来，同时设置好new出来对象对应的ID，会自动链接上设置的样式。后面在onInitDialog中设置里面要放置的内容，包括表等内容。
-
-# QT相关
-
-
-- 【QT计时器】 `QTimer` 是 Qt 框架中用于计时的类，用于在指定的时间间隔后触发事件或信号。其用法示例如下：
-
-     ~~~cpp
-     // 创建一个 QTimer 对象
-     QTimer *timer = new QTimer(this);
-     
-     // 连接超时信号到相应的槽函数
-     connect(timer, &QTimer::timeout, this, &YourClass::onTimeout);
-     
-     // 启动计时器，每 1000 毫秒（1 秒）触发一次超时信号
-     timer->start(1000);
-     
-     timer->remainingTime();
-     
-     // 停止计时器
-     timer->stop();
-     
-     // 调用start会开始计时，每间隔一定事件会触发超时信号
-     // 调用stop会停止计时
-     // remainingTime是距离下次超时的剩余事件
-     // setSingleShot用于设置是否单次触发
-     ~~~
-
-- 【QT多线程，QThread】QThread是服务于多线程的类，QThread::currentThreadId()拿到当前线程id。
-
-- 【QT多线程】使用move to thread(threadId)可以将对象移动到某个线程里
-
-- 【QT框架】QT采用Model/View架构，分为模型、视图和委托，目的是将数据的存储和显示分离。模型Model与内存上的原始数据交流，视图从View中取数据，委托Delegate定制特殊的显示效果。常用的View控件是QTableView，QTreeView（显示关联层次数据（**树状扩展式，比如不同类型的类型属性**））；常用的Model类型为QStandardItemModel。(model专门管理数据，每个数据包括像QTreeView的表头这些也都由model管理)
-
-- 【基础对象】
-
-  - qDebug()是QT调bug的工具
-
-  - 通过new` `QThread()可以new一个新线程，调用start方法启动
-
-  - QObject::connect(定时器boss1, SIGNAL(timeout()), &w1, SLOT(run()));通过connectxi信号槽可以将定时器和worker连接
-
-  - connect函数
-
-    - static QMetaObject::Connection connect(const QObject *sender, const char *signal, const QObject *receiver, const char *member, Qt::ConnectionType = Qt::AutoConnection);
-
-    - 函数参数详解：第一个参数sender为发送对象；第二个参数为发送对象里面的一个信号；第三个参数为接收对象；第四个参数为接收对象里面的槽函数。一般我们使用发送者触发信号，然后执行接收者的槽函数。
-
-    - e.g. connect(client, SIGNAL(subscribed(const QString&)), this, SLOT(onMQTT_subscribed(const QString&))) 信号参数用SIGNAL包含，槽函数用SLOT包含，然后再头文件中添加槽函数
-
-      ~~~cpp
-      private slots:
-      	void onMQTT_subscribed(const QString &topic);
-      ~~~
-
-    
-    - QTreeView是QT中的树空间，最简单的显示效果如图，[img](.C++相关/image-20241121101045988.png)，首先基于视图构建一个model，`QStandardItemModel* model = new QStandardItemModel(ui->treeView);`一级节点直接使用 appendRow 方法添加到model上，次级节点则是添加到第一个父级节点上，依次构成父子关系树。
-  
-  
-
-# C++多线程
-
-## 基础方法与工具
-
-- std::thread::hardware_concurrency()——获取硬件支持并发数
-
-- C++使用std::thread提供多线程能力，为了保证线程安全，一般线程在进行执行时，需要申请互斥锁(std::mutex)
-
-- std::mutex，锁是一个对象，该对象提供了lock、unlock等接口实现对数据的锁定保护。为了更方便的管理锁的lock,unlock的时机，提供了std::lock_guard管理，构造时调用mutex.lock，析构时调用std::mutex.unlock.**std::mutex对象将lock和unlock之间的代码变为了全局唯一，一个线程调用到该代码后就拥有了该全局性。**
-
-- `notify_one()`与`notify_all()`常用来唤醒阻塞的线程。***`notify_one()：`***因为只唤醒等待队列中的第一个线程；不存在锁争用，所以能够立即获得锁。其余的线程不会被唤醒，需要等待再次调用`notify_one()`或者`notify_all()`。`**notify_all()**：`会唤醒所有等待队列中阻塞的线程，存在锁争用，只有一个线程能够获得锁。其余未获取锁的线程会继续尝试获得锁(类似于轮询)，而**不会再次阻塞**。
-
-- std::atomic<...> （atomic原子的），`std::atomic`是C++11标准库中提供的一个模板类，用于在多线程编程中进行原子操作。原子操作是指那些在执行过程中不会被中断的操作，它们在多线程环境下能够避免竞态条件。 `std::atomic`提供了一种高效且方便的方法来实现多线程中的原子操作，**避免了显式使用锁的复杂性和潜在的性能开销**。在需要对共享变量进行简单读写或基本算术操作时，`std::atomic`是一个非常有用的工具。
-
-- std::atomic<>模板和volatile的区别与联系：
-
-  - 在其他编程语言中（比如，Java和C#），`volatile`是有并发含义的，即使在C++中，有些编译器（早期的VC++）在实现时也将并发的某种含义加入到了`volatile`关键字中（但仅仅是在用那些编译器时）。
-
-  - 对于并发使用std::atomic，对于特殊内存使用volatile。总的来说，**volatile不保证操作的原子性以及对代码重排顺序没有足够限制**。
-
-  - std::atomic<>的实例化提供了一种在其他线程看来操作是原子性的的保证。一旦`std::atomic`对象被构建，在其上的操作表现得像操作是在互斥锁保护的关键区内，但是通常这些操作是**使用特定的机器指令**实现，这比锁的实现更**高效**。
-
-  - 数据竞争的定义是同时存在多个readers和writers读取没有`std::atomic`或者互斥锁保护的内存。volatile只保证编译器每次取数据都从内存中取，但不保证不同线程对该数据的读写操作的原子性，比如：
-
-    ~~~cpp
-    // volatile
-    volatile int vi(0);             //初始化vi为0
-    vi = 10;                        //设置vi为10 
-    std::cout << vi;                //读vi的值
-    ++vi;                           //递增vi到11
-    --vi;                           //递减vi到10
-    // 在A线程读取vi值时，有可能在其他线程已经将vi修改为其他值了，这四条针对vi的读改写操作并没有被包装保证原子性。
-    // 每个自增操作包括了读取vi的值，增加读取的值，然后将结果写回到vi。即使是这三个操作对于volatile对象不能保证原子执行，所以可能Thread1读取vc的值，是0。Thread2读取vc的值，还是0。Thread1将读到的0加1，然后写回到vc。Thread2将读到的0加1，然后写回到vc。
-    
-    // atomic
-    std::atomic<int> ai(0);         //初始化ai为0
-    ai = 10;                        //原子性地设置ai为10
-    std::cout << ai;                //原子性地读取ai的值
-    ++ai;                           //原子性地递增ai到11
-    --ai;                           //原子性地递减ai到10
-    // 保证A线程针对ai的所有操作被包装成为一个原子，不会在操作过程中，被其他线程修改ai的值
-    ~~~
-
-  - std::atomic能保证**顺序一致性**。在\<atomic\>中定义了几种内存序模型。
-    - memory_order_acquire：获得操作，在读取某原子对象时，当前线程的任何后面的读写操作都不允许重排到这个操作的前面去，并且其他线程在对同一个原子对象释放之前的所有内存写入都在当前线程可见
-    - memory_order_release：释放操作，在写入某原子对象时，当前线程的任何前面的读写操作都不允许重排到这个操作的后面去，并且当前线程的所有内存写入都在对同一个原子对象进行获取的其他线程可见
-    - memory_order_acq_rel：获得释放操作，一个读‐修改‐写操作同时具有获得语义和释放语义，即它前后的任何读写操作都不允许重排，并且其他线程在对同一个原子对象释放之前的所有内存写入都在当前线程可见，当前线程的所有内存写入都在对同一个原子对象进行获取的其他线程可见
-    - memory_order_seq_cst：顺序一致性语义，对于读操作相当于获取，对于写操作相当于释放，对于读‐修改‐写操作相当于获得释放，**是所有原子操作的默认内存序**（除此之外，顺序一致性还保证了多个原子量的修改在所有线程里观察到的修改顺序都相同；我们目前的讨论暂不涉及多个原子量的修改）
-
-- 单线程和多线程的取舍，是根据硬件资源成本以及程序维护成本的权衡。
-
-  - **单线程**
-    -  **简单**：单线程编程更为简单，没有线程同步的问题，代码也更容易理解和维护。
-    -  **资源浪费**：在现代多核处理器上，单线程程序只会使用一个CPU核心，而其他核心可能闲置，导致资源浪费。
-  - **多线程的资源利用**：
-    - **并行执行**：多线程程序可以利用多个CPU核心，提升计算速度和资源利用率。
-    - **复杂性**：多线程编程增加了代码复杂性，需要处理线程同步、竞态条件、死锁等问题。
-
-- std::future与async异步编程：
-
-  - std::future是一个类模板（需要类型来实例化），存放了线程入口函数的返回结果。
-
-  - std::promise也是一个类模板，可以基于std::promise实现线程之间的数据传输。
-
-  - std::thread启动的线程不容易获取线程的计算结果；thread启动的线程如果抛出了异常，**且没有被线程本身处理时，会导致整个应用程序终止**；**std::future可以很方便地获取线程的执行结果，如果线程抛出了异常，std::future可以将异常转移到另一个线程中，让另一个线程来处理异常。**
-
-  - [std::promise](https://links.jianshu.com/go?to=https%3A%2F%2Fzh.cppreference.com%2Fw%2Fcpp%2Fthread%2Fpromise) 和 [std::future](https://links.jianshu.com/go?to=https%3A%2F%2Fzh.cppreference.com%2Fw%2Fcpp%2Fthread%2Ffuture) 是 C++ 进行单向数据传递的一种方式。[std::promise](https://links.jianshu.com/go?to=https%3A%2F%2Fzh.cppreference.com%2Fw%2Fcpp%2Fthread%2Fpromise) 是数据的输入端，[std::future](https://links.jianshu.com/go?to=https%3A%2F%2Fzh.cppreference.com%2Fw%2Fcpp%2Fthread%2Ffuture) 是数据的输出端。同一个线程或者另一个线程将线程函数的计算结果放入到std::promise中，而std::future可以获取std::promise中存储的线程计算结果。因此，std::promise是线程计算结果的输入端，std::future是线程计算结果的输出端。
-
-  - 使用std::promise需要注意的是：**`set_value`只能被调用一次，多次调用会抛出`std::future_error`异常**。事实上`std::promise::set_xxx`函数会改变std::promise的状态为ready，再次调用时发现状态已要是reday了，则抛出异常。
-
-    `std::promise`实例是可以`MoveConstructible`(移动构造)和`MoveAssignable`(移动赋值)，但是不能`CopyConstructible`(拷贝构造)和`CopyAssignable`(拷贝赋值)。
-
-  - std::future通过get()获取线程执行结果，如果线程尚未执行结束，对get()的调用将阻塞，直到该结果可以被获取。
-
-    std::future可以先通过调用wait_for()方法，查询结果是否可用来避免阻塞。
-
-    std::future只能调用一次get()成员函数来获取结果，继续调用多次会引发异常。
-
-  - ==std::future这些东西都是主线程调，服务于线程之间的必要的同步，保证线程安全。==
-
-  - ~~~cpp
-    #include <iostream>
-    #include <future>
-    #include <chrono>
-    
-    // 定义一个异步任务
-    std::string fetchDataFromDB(std::string query) {
-        // 模拟一个异步任务，比如从数据库中获取数据
-        std::this_thread::sleep_for(std::chrono::seconds(5));
-        return "Data: " + query;
-    }
-    
-    int main() {
-        // std::async 是一个用于异步执行函数的模板函数，它返回一个 std::future 对象，该对象用于获取函数的返回值。
-        // 使用 std::async 异步调用 fetchDataFromDB
-        std::future<std::string> resultFromDB = std::async(std::launch::async, fetchDataFromDB, "Data");
-    
-        // 在主线程中做其他事情
-        std::cout << "Doing something else..." << std::endl;
-    
-        // 从 future 对象中获取数据
-        std::string dbData = resultFromDB.get();
-        std::cout << dbData << std::endl;
-    
-        return 0;
-    }
-    ~~~
-
-- std::lock_guard和std::mutex 的用法:
-
-  - 二者均属于C++11的特性, std::mutex表示互斥锁的类, 而std::lock_guard是对锁在作用域内增加和销毁的监视，可以用std::mutex实例化
-
-  - std::mutex属于C++11中对操作系统锁的最常用的一种封装，可以通过lock、unlock等接口实现对数据的锁定保护。
-
-  - std::lock_guard是C++11提供的锁管理器，可以管理std::mutex，也可以管理其他常见类型的锁。
-
-    std::lock_guard的对锁的管理属于RAII风格用法(Resource Acquisition Is **Initialization**)，在**构造函数**中自动绑定它的互斥体并加锁，在**析构函数**中解锁，大大减少了死锁的风险。
-
-  - std::mutex的成员函数
-    - 构造函数，std::mutex不允许拷贝构造，也不允许 move 拷贝，最初产生的 mutex 对象是处于 unlocked 状态的。
-    - lock()，调用线程将锁住该互斥量。线程调用该函数会发生下面 3 种情况：(1). 如果该互斥量当前没有被锁住，则调用线程将该互斥量锁住，直到调用 unlock之前，该线程一直拥有该锁。(2). 如果当前互斥量被其他线程锁住，则当前的调用线程被阻塞住。(3). 如果当前互斥量被当前调用线程锁住，则会产生死锁(deadlock)。
-    - unlock()， 解锁，释放对互斥量的所有权。
-    - try_lock()，尝试锁住互斥量，如果互斥量被其他线程占有，则当前线程也不会被阻塞。线程调用该函数也会出现下面 3 种情况，(1). 如果当前互斥量没有被其他线程占有，则该线程锁住互斥量，直到该线程调用 unlock 释放互斥量。(2). 如果当前互斥量被其他线程锁住，则当前调用线程返回 false，而并不会被阻塞掉。(3). 如果当前互斥量被当前调用线程锁住，则会产生死锁(deadlock)。
-
-- 【std::thread detach()与join()】detach和join都可以被用于启动被调线程，区别在于两者是否阻塞主调线程.
-
-- 【生成唯一线程ID】
-
-  ```
-  static std::atomic<int32_t> _threadId(LANE_RENDER_THREAD_ID + 1);
-  return _threadId.fetch_add(1);
-  ```
-
-  
-
-
-## 线程与CPU核
-
-- CPU核：每个核心一次可以执行一个线程，现在高性能核心可以有超线程技术，但移动soc没有。
-- 线程：线程是操作系统调度的执行单位，每个线程不必单独占据核心。CPU会在多个线程之间快速切换执行权，这就是并发和并行的区别。
-- 本质上CPU核是设备的计算能力单位，线程是一个子任务，线程数多于CPU核的意义在于，有些线程可能会被网络I/O, 磁盘读写、信号量等阻塞。此时本地的计算能力可以切换任务（线程）继续执行。
-- 线程多核少的调度特点：
-  - I/O密集型任务(比如网络请求、UI事件)可以用很多线程，因为大部分是被阻塞的状态，
-  - CPU密集型任务（比如视频编码、复杂数学计算）即使开很多线程、核也不够，反而可能出现上下文切换开销而变慢。
-  - Scheduler会根据优化线(实时、后台、interactive)核Qos(Quality of Service)抢占执行。
-
-## 线程与内存
-
-- 线程间传递资源时，注意不要传递某个栈上拿到的裸指针，因为无法控制资源的释放顺序。
-- Std::shared_ptr本身的引用计数增加/减少时原子操作，线程安全。但是对象本身并不线程安全，不能同时多线程读写统一对象的内容。
-- 想避免复制资源，但是不想传递shared_ptr后导致生命周期难以追踪
-  - 1、用shared_ptr + weak_ptr，主线程管理资源，其他线程只持有weak_ptr，需要用时lock()
-  - 主线程拥有唯一所有权，线程间传资源ID，不共享对象本身，其他线程通过ID从一个线程安全的资源池获取
-  - 如果对象只读，用shared_ptr。
 
 # 汇编代码
 
@@ -3686,6 +3466,10 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
 
   ofstream 在打开文件时**默认清空文件所有内容**。如果使用 ios::app 来打开文件，虽然不会清空文件内容，但是每次写操作都追加到文件末尾。
 
+# C++字符串处理
+
+- 注意`.len`给出来的是字节数；utf8、utf16等是编码方式，由此产生了码元数；还有一个字符数；注意编码方式变更时，码元数也可能变更。
+
 # C++数值处理
 
 - 三维向量的叉积，模、方向、坐标
@@ -3757,6 +3541,6 @@ int * const pTwo;  //指向整形的**常量指针** ，它不能在指向别的
 
 - 总的来说，静态变量(static)可以被静态/动态初始化，对静态常量会静态初始化(static const)，其时机在main执行前，初始化后的内存会放在只读数据段中。(对静态常整型会翻译为立即数，不给内存)。
 
-# C++常见问题
+# C++崩溃调试经验
 
-- 
+- ` __stack_chk_fail` 报错是发现栈上的`防破坏标记` 对不上了

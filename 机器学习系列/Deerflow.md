@@ -1,16 +1,16 @@
-| 模块                 | 职责                                          | 关键文件/入口                                    |
-| -------------------- | --------------------------------------------- | ------------------------------------------------ |
-| **LangGraph Server** | 代理运行时与工作流执行                        | `src/agents/lead_agent/agent.py` CLAUDE.md:92-96 |
+| 模块                   | 职责                           | 关键文件/入口                                          |
+| -------------------- | ---------------------------- | ------------------------------------------------ |
+| **LangGraph Server** | 代理运行时与工作流执行                  | `src/agents/lead_agent/agent.py` CLAUDE.md:92-96 |
 | **Gateway API**      | REST API（模型、MCP、技能、记忆、上传、产物） | `src/gateway/app.py` app.py:42-68                |
-| **中间件链**         | 请求/响应横切关注点（9 个中间件）             | `src/agents/middlewares/` CLAUDE.md:110-122      |
-| **工具系统**         | 沙箱/内置/社区/MCP/技能工具加载               | `src/tools/tools.py:get_available_tools`         |
-| **记忆系统**         | 长期上下文提取、存储与注入                    | `src/agents/memory/` CLAUDE.md:235-253           |
-| **沙箱系统**         | 隔离执行（本地/Docker）与虚拟路径映射         | `src/sandbox/` CLAUDE.md:165-185                 |
-| **子代理系统**       | 异步任务委托与并发执行                        | `src/subagents/` CLAUDE.md:186-193               |
-| **MCP 集成**         | 动态加载外部 MCP 服务器工具                   | `src/mcp/` CLAUDE.md:212-219                     |
-| **技能系统**         | 领域工作流发现、加载与提示注入                | `src/skills/` CLAUDE.md:220-227                  |
-| **模型工厂**         | 动态实例化 LLM（思考/视觉支持）               | `src/models/factory.py` CLAUDE.md:228-234        |
-| **配置系统**         | 应用与扩展配置加载与解析                      | `src/config/`                                    |
+| **中间件链**             | 请求/响应横切关注点（9 个中间件）           | `src/agents/middlewares/` CLAUDE.md:110-122      |
+| **工具系统**             | 沙箱/内置/社区/MCP/技能工具加载          | `src/tools/tools.py:get_available_tools`         |
+| **记忆系统**             | 长期上下文提取、存储与注入                | `src/agents/memory/` CLAUDE.md:235-253           |
+| **沙箱系统**             | 隔离执行（本地/Docker）与虚拟路径映射       | `src/sandbox/` CLAUDE.md:165-185                 |
+| **子代理系统**            | 异步任务委托与并发执行                  | `src/subagents/` CLAUDE.md:186-193               |
+| **MCP 集成**           | 动态加载外部 MCP 服务器工具             | `src/mcp/` CLAUDE.md:212-219                     |
+| **技能系统**             | 领域工作流发现、加载与提示注入              | `src/skills/` CLAUDE.md:220-227                  |
+| **模型工厂**             | 动态实例化 LLM（思考/视觉支持）           | `src/models/factory.py` CLAUDE.md:228-234        |
+| **配置系统**             | 应用与扩展配置加载与解析                 | `src/config/`                                    |
 
 以上是deerflow后面的模块，其中gateway门控层可以下放给chainlit。
 
